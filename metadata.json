@@ -1,0 +1,6 @@
+{
+  "name": "Global Visa Consultancy",
+  "description": "Your Trusted Visa & Immigration Partner. Expert guidance for Work, Study, and Travel visas worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
