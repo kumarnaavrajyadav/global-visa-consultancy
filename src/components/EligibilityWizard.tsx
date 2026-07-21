@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, ArrowRight, ArrowLeft, Trophy, CheckCircle, ChevronRight, ShieldAlert, Award, FileSpreadsheet } from 'lucide-react';
-import { countryCodes } from '../data/countryCodes';
+import { countryCodes, getFlagEmoji } from '../data/countryCodes';
 
 interface EligibilityWizardProps {
   isOpen: boolean;
@@ -404,7 +404,7 @@ export default function EligibilityWizard({ isOpen, onClose }: EligibilityWizard
                       >
                         {countryCodes.map((item) => (
                           <option key={`${item.code}-${item.iso}`} value={`${item.code}_${item.iso}`} className="bg-white text-brand-blue">
-                            {item.code} ({item.iso})
+                            {getFlagEmoji(item.iso)} {item.code} ({item.iso})
                           </option>
                         ))}
                       </select>

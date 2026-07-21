@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Lock, Calendar, PhoneCall, ShieldCheck } from 'lucide-react';
-import { countryCodes } from '../data/countryCodes';
+import { countryCodes, getFlagEmoji } from '../data/countryCodes';
 
 interface ConsultationFormProps {
   embeddedInHero?: boolean;
@@ -164,7 +164,7 @@ export default function ConsultationForm({ embeddedInHero = false }: Consultatio
               >
                 {countryCodes.map((item) => (
                   <option key={`${item.code}-${item.iso}`} value={`${item.code}_${item.iso}`} className="bg-white text-brand-blue">
-                    {item.code} ({item.iso}) - {item.name}
+                    {getFlagEmoji(item.iso)} {item.code} ({item.iso}) - {item.name}
                   </option>
                 ))}
               </select>

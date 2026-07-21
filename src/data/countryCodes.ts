@@ -65,3 +65,11 @@ export const countryCodes: CountryCode[] = [
   { code: '+90', iso: 'TR', name: 'Turkey' },
   { code: '+84', iso: 'VN', name: 'Vietnam' }
 ];
+
+export function getFlagEmoji(countryIso: string): string {
+  const codePoints = countryIso
+    .toUpperCase()
+    .split('')
+    .map(char => 127397 + char.charCodeAt(0));
+  return String.fromCodePoint(...codePoints);
+}
