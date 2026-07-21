@@ -100,11 +100,38 @@ export default function EligibilityWizard({ isOpen, onClose }: EligibilityWizard
 
   const handleFinalSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!applicantInfo.name || !applicantInfo.email || !applicantInfo.phone) {
+      alert('Please fill out all contact fields.');
+      return;
+    }
+
     setSubmittingReport(true);
-    setTimeout(() => {
-      setSubmittingReport(false);
-      setReportSubmitted(true);
-    }, 1500);
+    fetch('/api/send-assessment', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        applicantInfo,
+        wizardData,
+        evaluation
+      })
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to submit report.');
+        }
+        return data;
+      })
+      .then(() => {
+        setSubmittingReport(false);
+        setReportSubmitted(true);
+      })
+      .catch((err) => {
+        setSubmittingReport(false);
+        alert(err.message || 'Something went wrong. Please try again.');
+      });
   };
 
   const resetWizard = () => {

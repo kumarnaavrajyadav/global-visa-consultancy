@@ -27,11 +27,29 @@ export default function ConsultationForm({ embeddedInHero = false }: Consultatio
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      setReferenceNum('GVC-' + Math.floor(100000 + Math.random() * 900000));
-    }, 1500);
+    fetch('/api/send-consultation', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(formData)
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to submit enquiry.');
+        }
+        return data;
+      })
+      .then((data) => {
+        setIsSubmitting(false);
+        setIsSuccess(true);
+        setReferenceNum(data.referenceNum || 'GVC-' + Math.floor(100000 + Math.random() * 900000));
+      })
+      .catch((err) => {
+        setIsSubmitting(false);
+        alert(err.message || 'Something went wrong. Please try again.');
+      });
   };
 
   const resetForm = () => {

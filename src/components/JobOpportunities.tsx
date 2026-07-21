@@ -61,10 +61,50 @@ export default function JobOpportunities() {
     }
 
     setCvUploading(true);
-    setTimeout(() => {
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64Data = reader.result as string;
+
+      fetch('/api/send-cv', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name: applicantInfo.name,
+          email: applicantInfo.email,
+          sector: applicantInfo.sector,
+          cvFile: {
+            name: cvFile.name,
+            type: cvFile.type,
+            data: base64Data
+          }
+        })
+      })
+        .then(async (res) => {
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error || 'Failed to submit CV.');
+          }
+          return data;
+        })
+        .then(() => {
+          setCvUploading(false);
+          setCvSuccess(true);
+        })
+        .catch((err) => {
+          setCvUploading(false);
+          alert(err.message || 'Something went wrong. Please try again.');
+        });
+    };
+
+    reader.onerror = () => {
       setCvUploading(false);
-      setCvSuccess(true);
-    }, 1500);
+      alert('Failed to read resume file. Please select another file.');
+    };
+
+    reader.readAsDataURL(cvFile);
   };
 
   const handleApplyToJob = (job: JobVacancy) => {

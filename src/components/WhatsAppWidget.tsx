@@ -5,6 +5,7 @@ export default function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [chatMessage, setChatMessage] = useState('');
   const [selectedAgent, setSelectedAgent] = useState('Senior Immigration Expert');
+  const [useWhatsAppWeb, setUseWhatsAppWeb] = useState(false);
 
   const defaultPhones: { [key: string]: string } = {
     'Senior Immigration Expert': '9779708771755',
@@ -39,9 +40,15 @@ export default function WhatsAppWidget() {
     const baseText = `Hi, I am visiting your Global Visa Consultancy website. I have a question regarding my visa: \n\n"${chatMessage}"`;
     const formattedText = encodeURIComponent(baseText);
     
-    // Clean phone number (strictly digits only for wa.me)
+    // Clean phone number (strictly digits only)
     const cleanPhone = currentAgent.phoneNumber.replace(/\D/g, '');
-    const waUrl = `https://wa.me/${cleanPhone}?text=${formattedText}`;
+    
+    // Fallback URL if using WhatsApp Web vs Desktop App redirect
+    const baseUrl = useWhatsAppWeb 
+      ? 'https://web.whatsapp.com/send' 
+      : 'https://api.whatsapp.com/send';
+    
+    const waUrl = `${baseUrl}?phone=${cleanPhone}&text=${formattedText}`;
 
     // Open WhatsApp link
     window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -143,6 +150,23 @@ export default function WhatsAppWidget() {
               <p className="text-[9.5px] text-brand-blue/50 leading-relaxed">
                 If the default number has routing issues, update this field with any registered WhatsApp number to test/use. Include the country code without spaces or symbols (e.g. <strong>97798XXXXXXXX</strong>).
               </p>
+
+              {/* WhatsApp Web Toggle for troubleshooting native app routing errors */}
+              <div className="flex items-center gap-2 pt-2 border-t border-brand-blue/5">
+                <input
+                  type="checkbox"
+                  id="toggle-whatsapp-web"
+                  checked={useWhatsAppWeb}
+                  onChange={(e) => setUseWhatsAppWeb(e.target.checked)}
+                  className="w-3.5 h-3.5 accent-emerald-600 border border-brand-blue/15 rounded cursor-pointer"
+                />
+                <label
+                  htmlFor="toggle-whatsapp-web"
+                  className="text-[9px] font-bold text-brand-blue/60 uppercase tracking-wider cursor-pointer select-none hover:text-brand-blue"
+                >
+                  Use WhatsApp Web (Bypasses Native App Bug)
+                </label>
+              </div>
             </div>
           </div>
 

@@ -19,11 +19,29 @@ export default function Footer({ onSelectCountry, onSelectService, scrollToSecti
     if (!newsletterEmail) return;
 
     setNewsletterLoading(true);
-    setTimeout(() => {
-      setNewsletterLoading(false);
-      setNewsletterSuccess(true);
-      setNewsletterEmail('');
-    }, 1200);
+    fetch('/api/subscribe', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email: newsletterEmail })
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to subscribe.');
+        }
+        return data;
+      })
+      .then(() => {
+        setNewsletterLoading(false);
+        setNewsletterSuccess(true);
+        setNewsletterEmail('');
+      })
+      .catch((err) => {
+        setNewsletterLoading(false);
+        alert(err.message || 'Something went wrong. Please try again.');
+      });
   };
 
   return (
