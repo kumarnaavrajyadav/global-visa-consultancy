@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, ArrowRight, ArrowLeft, Trophy, CheckCircle, ChevronRight, ShieldAlert, Award, FileSpreadsheet } from 'lucide-react';
+import { countryCodes } from '../data/countryCodes';
 
 interface EligibilityWizardProps {
   isOpen: boolean;
@@ -20,7 +21,7 @@ export default function EligibilityWizard({ isOpen, onClose }: EligibilityWizard
   });
 
   const [evaluation, setEvaluation] = useState<any | null>(null);
-  const [applicantInfo, setApplicantInfo] = useState({ name: '', email: '', phone: '' });
+  const [applicantInfo, setApplicantInfo] = useState({ name: '', email: '', phoneCode: '+977', phoneCountryIso: 'NP', phone: '' });
   const [reportSubmitted, setReportSubmitted] = useState(false);
   const [submittingReport, setSubmittingReport] = useState(false);
 
@@ -145,7 +146,7 @@ export default function EligibilityWizard({ isOpen, onClose }: EligibilityWizard
       experience: ''
     });
     setEvaluation(null);
-    setApplicantInfo({ name: '', email: '', phone: '' });
+    setApplicantInfo({ name: '', email: '', phoneCode: '+977', phoneCountryIso: 'NP', phone: '' });
     setReportSubmitted(false);
   };
 
@@ -392,14 +393,30 @@ export default function EligibilityWizard({ isOpen, onClose }: EligibilityWizard
                         className="bg-white border border-brand-blue/15 rounded px-3 py-2.5 text-xs text-brand-blue focus:outline-none focus:border-brand-gold"
                       />
                     </div>
-                    <input
-                      type="tel"
-                      required
-                      placeholder="Contact Number (WhatsApp)"
-                      value={applicantInfo.phone}
-                      onChange={(e) => setApplicantInfo({ ...applicantInfo, phone: e.target.value })}
-                      className="w-full bg-white border border-brand-blue/15 rounded px-3 py-2.5 text-xs text-brand-blue focus:outline-none focus:border-brand-gold"
-                    />
+                    <div className="flex gap-2">
+                      <select
+                        value={`${applicantInfo.phoneCode}_${applicantInfo.phoneCountryIso || 'NP'}`}
+                        onChange={(e) => {
+                          const [code, iso] = e.target.value.split('_');
+                          setApplicantInfo({ ...applicantInfo, phoneCode: code, phoneCountryIso: iso });
+                        }}
+                        className="w-28 px-2 bg-white border border-brand-blue/15 rounded text-xs focus:outline-none focus:border-brand-gold text-brand-blue"
+                      >
+                        {countryCodes.map((item) => (
+                          <option key={`${item.code}-${item.iso}`} value={`${item.code}_${item.iso}`} className="bg-white text-brand-blue">
+                            {item.code} ({item.iso})
+                          </option>
+                        ))}
+                      </select>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Contact Number (WhatsApp)"
+                        value={applicantInfo.phone}
+                        onChange={(e) => setApplicantInfo({ ...applicantInfo, phone: e.target.value })}
+                        className="flex-1 bg-white border border-brand-blue/15 rounded px-3 py-2.5 text-xs text-brand-blue focus:outline-none focus:border-brand-gold"
+                      />
+                    </div>
 
                     <button
                       type="submit"

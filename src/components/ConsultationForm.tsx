@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Send, CheckCircle2, Lock, Calendar, PhoneCall, ShieldCheck } from 'lucide-react';
+import { countryCodes } from '../data/countryCodes';
 
 interface ConsultationFormProps {
   embeddedInHero?: boolean;
@@ -10,6 +11,7 @@ export default function ConsultationForm({ embeddedInHero = false }: Consultatio
     name: '',
     email: '',
     phoneCode: '+977',
+    phoneCountryIso: 'NP',
     phone: '',
     visaType: '',
     message: ''
@@ -57,22 +59,13 @@ export default function ConsultationForm({ embeddedInHero = false }: Consultatio
       name: '',
       email: '',
       phoneCode: '+977',
+      phoneCountryIso: 'NP',
       phone: '',
       visaType: '',
       message: ''
     });
     setIsSuccess(false);
   };
-
-  const countriesWithCodes = [
-    { code: '+977', name: 'Nepal (NP)' },
-    { code: '+1', name: 'USA/Canada (US/CA)' },
-    { code: '+91', name: 'India (IN)' },
-    { code: '+44', name: 'UK (GB)' },
-    { code: '+61', name: 'Australia (AU)' },
-    { code: '+971', name: 'UAE (AE)' },
-    { code: '+49', name: 'Germany (DE)' }
-  ];
 
   const cardClasses = embeddedInHero
     ? "bg-white/95 backdrop-blur-md rounded shadow-2xl p-6 md:p-8 border border-brand-blue/15 max-w-md w-full relative overflow-hidden text-brand-blue"
@@ -162,13 +155,16 @@ export default function ConsultationForm({ embeddedInHero = false }: Consultatio
             <label className="block text-[10px] font-bold text-brand-blue/60 mb-1.5 uppercase tracking-wider">Phone Number *</label>
             <div className="flex gap-2">
               <select
-                value={formData.phoneCode}
-                onChange={(e) => setFormData({ ...formData, phoneCode: e.target.value })}
+                value={`${formData.phoneCode}_${formData.phoneCountryIso || 'NP'}`}
+                onChange={(e) => {
+                  const [code, iso] = e.target.value.split('_');
+                  setFormData({ ...formData, phoneCode: code, phoneCountryIso: iso });
+                }}
                 className="w-32 px-2.5 py-3 bg-white border border-brand-blue/15 rounded text-xs focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold text-brand-blue"
               >
-                {countriesWithCodes.map((item) => (
-                  <option key={item.code} value={item.code} className="bg-white text-brand-blue">
-                    {item.code} ({item.code === '+977' ? 'NP' : item.code === '+1' ? 'US/CA' : item.code.replace('+', '')})
+                {countryCodes.map((item) => (
+                  <option key={`${item.code}-${item.iso}`} value={`${item.code}_${item.iso}`} className="bg-white text-brand-blue">
+                    {item.code} ({item.iso}) - {item.name}
                   </option>
                 ))}
               </select>
