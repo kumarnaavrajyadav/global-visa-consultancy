@@ -160,7 +160,7 @@ export default function Footer({ onSelectCountry, onSelectService, scrollToSecti
             </li>
             <li className="flex items-start gap-2.5">
               <Globe className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
-              <a href="https://www.instaglobal.netlify.app/" className="hover:text-white transition-colors">
+              <a href="https://instaglobal.netlify.app/" className="hover:text-white transition-colors">
                 www.instaglobal.netlify.app
               </a>
             </li>
