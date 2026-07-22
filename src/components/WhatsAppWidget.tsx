@@ -8,7 +8,7 @@ export default function WhatsAppWidget() {
   const [useWhatsAppWeb, setUseWhatsAppWeb] = useState(false);
 
   const defaultPhones: { [key: string]: string } = {
-    'Senior Immigration Expert': '9779708771755',
+    'Senior Immigration Expert': '9779708551755',
     'Academic Counselor': '16722038131'
   };
 
