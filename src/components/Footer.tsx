@@ -148,7 +148,7 @@ export default function Footer({ onSelectCountry, onSelectService, scrollToSecti
             <li className="flex items-start gap-2.5">
               <Phone className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <a href="tel:+9779708771755" className="hover:text-white transition-colors block">+977 9708771755</a>
+                <a href="tel:+9779708771755" className="hover:text-white transition-colors block">+977 970-8551755</a>
                 <a href="tel:+16722038131" className="hover:text-white transition-colors block">+1 (672) 203-8131</a>
               </div>
             </li>
