@@ -28,9 +28,9 @@ export default function Header({
       <div className="w-full bg-brand-blue text-white py-2.5 text-xs border-b border-brand-gold/20 font-medium tracking-wide">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
           <div className="flex flex-wrap justify-center sm:justify-start items-center gap-4 text-white/90">
-            <a href="tel:+9779708771755" className="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
+            <a href="tel:+9779708551755" className="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
               <Phone className="w-3.5 h-3.5 text-brand-gold" />
-              <span>+977 9708771755</span>
+              <span>+977 970-8551755</span>
             </a>
             <span className="hidden md:inline text-white/30">|</span>
             <a href="tel:+16722038131" className="flex items-center gap-1.5 hover:text-brand-gold transition-colors">
